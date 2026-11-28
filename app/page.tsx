@@ -1,8 +1,8 @@
 export const revalidate = 60
 
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
-import HeadshotGreeting from '@/components/HeadshotGreeting'
 import { KaomojiWave } from '@/components/KaomojiWave'
 import { NutshellNut } from '@/components/NutshellNut'
 import { CurrentMedia } from '@/components/CurrentMedia'
@@ -66,24 +66,28 @@ export default function HomePage() {
         </section>
 
         <section>
-          <h2 className="heading-pixel flex items-center gap-1.5">
+          <h2 className="heading-pixel flex items-center gap-2 mb-4">
             Me in a nutshell
             <NutshellNut />
+            <Image
+              src="/media/profile/headshot.jpeg"
+              alt="Jacqui Shadforth"
+              width={48}
+              height={48}
+              className="rounded-lg object-cover"
+            />
           </h2>
-          <div className="float-right mb-3 ml-5 mt-1">
-            <HeadshotGreeting />
-          </div>
           <div className="text-muted-body content-stack">
             <p>I&rsquo;m an Aussie software developer and designer based in London.</p>
             <p>
-              I have a knack for translating complex technical concepts into everyday language. I
-              obsess over the details, and I love building thoughtful products that delight users.
+              I enjoy translating complex technical concepts into everyday language. I
+              obsess over the details, and I love building products that are intuitive and fun to use.
             </p>
             <p>
               Outside of work, I&rsquo;m into art, languages, AFL, and F1. I have a concerning
               obsession with dark history and dystopian fiction. My outlook on life is shaped by
-              spiritual and Buddhist values, thanks in large part to my mum&rsquo;s Thai heritage. I
-              strive for humility, curiosity, and seeing the best in others. Always a work in
+              spiritual and Buddhist values, thanks in large part to my mum&rsquo;s Thai heritage—trying
+              to stay curious, grounded, and see the best in others. Always a work in
               progress. <KaomojiWave />
             </p>
             <p>I&rsquo;m glad you&rsquo;re here! Thanks for stopping by.</p>
@@ -91,7 +95,7 @@ export default function HomePage() {
         </section>
         <section className="mt-2">
           <span className="homepage-last-updated">
-            <span className="font-medium">Last updated</span>: 18 November 2026
+            <span className="font-medium">Last updated</span>: 28 November 2026
           </span>
         </section>
 
