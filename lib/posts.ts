@@ -16,6 +16,7 @@ export type PostMeta = {
   ogCardImageZoom?: string
   favourite?: boolean
   emojis?: string[]
+  unlisted?: boolean
 }
 
 export type Post = PostMeta & {
@@ -40,8 +41,10 @@ export function getAllPosts(): PostMeta[] {
         ogCardImageZoom: data.ogCardImageZoom,
         favourite: data.favourite,
         emojis: data.emojis,
+        unlisted: data.unlisted,
       }
     })
+    .filter((p) => !p.unlisted)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 }
 
