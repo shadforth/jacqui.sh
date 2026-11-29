@@ -251,6 +251,24 @@ export function WritingList({ posts }: WritingListProps) {
                         favourite
                       </span>
                     )}
+                    {post.categories?.includes('creative') && (
+                      <span
+                        style={{
+                          fontSize: '0.65rem',
+                          fontWeight: 500,
+                          letterSpacing: '0.04em',
+                          padding: '0.1rem 0.4rem',
+                          borderRadius: '9999px',
+                          border: '1px solid hsl(var(--border))',
+                          color: 'hsl(var(--muted-foreground))',
+                          flexShrink: 0,
+                          position: 'relative',
+                          bottom: '2px',
+                        }}
+                      >
+                        creative
+                      </span>
+                    )}
                   </span>
                   <span
                     style={{
