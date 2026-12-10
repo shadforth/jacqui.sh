@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { KaomojiWave } from '@/components/KaomojiWave'
 import { CurrentMedia } from '@/components/CurrentMedia'
+import { NutshellNut } from '@/components/NutshellNut'
 
 export const metadata: Metadata = {
   alternates: {
@@ -28,6 +29,10 @@ export default function HomePage() {
         </div>
 
         <div className="min-w-0 flex-1">
+          <h2 className="heading-pixel mb-4 flex items-center gap-2">
+            Me in a nutshell
+            <NutshellNut />
+          </h2>
           <div className="text-muted-body content-stack">
             <p>I&rsquo;m an Aussie software developer and designer based in London.</p>
             <p>
@@ -43,6 +48,9 @@ export default function HomePage() {
               <KaomojiWave />
             </p>
           </div>
+          <p className="homepage-last-updated mt-3">
+            <span className="font-medium">Last updated</span>: 10 December 2026
+          </p>
 
           <CurrentMedia />
         </div>

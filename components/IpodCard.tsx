@@ -15,6 +15,7 @@ interface MusicTrack {
   name: string
   artist: string
   url: string
+  onRepeat?: boolean
 }
 
 type View = 'nowPlaying' | 'menu' | 'videos' | 'photos'
@@ -90,6 +91,7 @@ export const IpodCard = ({ track: musicTrack }: { track: MusicTrack }) => {
             trackName={musicTrack.name}
             trackArtist={musicTrack.artist}
             trackUrl={musicTrack.url}
+            onRepeat={musicTrack.onRepeat}
             isPaused={isPaused}
             isTabVisible={isTabVisible}
           />

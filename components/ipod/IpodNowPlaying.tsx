@@ -1,10 +1,11 @@
-import { Music } from 'lucide-react'
+import { Music, Repeat } from 'lucide-react'
 import { IpodMarquee } from '@/components/IpodMarquee'
 
 interface IpodNowPlayingProps {
   trackName: string
   trackArtist: string
   trackUrl: string
+  onRepeat?: boolean
   isPaused: boolean
   isTabVisible: boolean
 }
@@ -20,16 +21,18 @@ export const IpodNowPlaying = ({
   trackName,
   trackArtist,
   trackUrl,
+  onRepeat,
   isPaused,
   isTabVisible,
 }: IpodNowPlayingProps) => {
   const shouldPause = isPaused || !isTabVisible
+  const LabelIcon = onRepeat ? Repeat : Music
 
   return (
     <>
       <span className="media-label ipod-label">
-        <Music size={7} strokeWidth={2.5} aria-hidden />
-        Now playing
+        <LabelIcon size={7} strokeWidth={2.5} aria-hidden />
+        {onRepeat ? 'On repeat' : 'Now playing'}
       </span>
       <IpodMarquee
         text={trackName}

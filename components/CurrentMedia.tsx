@@ -4,8 +4,9 @@ import { KindleCard } from '@/components/KindleCard'
 import nowData from '@/content/now.json'
 
 export const CurrentMedia = async () => {
-  const { reading } = nowData
-  const track = await getNowPlaying()
+  const { reading, listening } = nowData
+  // Last.fm reads need a Pro key, so fall back to a pinned song when they fail
+  const track = (await getNowPlaying()) ?? { ...listening, onRepeat: true }
 
   if (!reading && !track) return null
 
