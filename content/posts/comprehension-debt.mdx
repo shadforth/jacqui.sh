@@ -1,0 +1,61 @@
+---
+title: "Comprehension debt (It works, I just don't know why)"
+date: "2026-12-10"
+categories: ["ai", "software engineering", "comprehension debt", "teach-back", "learning", "aviation", "gta"]
+description: "Addressing comprehension debt with teach-back."
+ogCardImage: "/media/posts/comprehension-debt/gta-vc-4-share.jpg"
+emojis: ["🎮", "🗺️", "🧠", "❤️", "👏"]
+---
+
+One of my all-time favourite games is *Grand Theft Auto: Vice City*. I first played it when I was about twelve, when Dad drove us over one evening to visit family friends in Dromana. Their dark, draughty house was full of crystal and stone knick-knacks that made the place feel a little mystical. My little sister and I loved playing with their two energetic German Coolies and roasting marshmallows by the campfire. That’s where, on a PlayStation 2, I was introduced to one of the coolest video game characters of all time: Tommy Vercetti.
+
+In *Vice City*, there was no such thing as turn-by-turn GPS. All you got was a little blip on the radar, so if you wanted to get anywhere fast, you memorised all the bridges, side streets, and river-crossing shortcuts. In later games, from *GTA IV* onward, Rockstar introduced dynamic GPS routing that tells you every turn to take, so your brain can switch off and simply drive. Sadly, though, that meant I didn’t commit the maps of Liberty City and Los Santos to memory.
+
+Coding agents give us the same kind of dangerous mental shortcuts. They can write software faster than we can build mental models of it. This is comprehension debt: the gap between the code in the repo and our grasp of it. Writing code by hand often gives us more time and space to build mental models as we go. But with agent-written code, implementation moves faster than our understanding, so we have to be more deliberate about closing the gap—because now we’re on the hook for code we did not write.
+
+<PostImagePair
+  src1="/media/posts/comprehension-debt/gta-vc-4.webp"
+  alt1="Grand Theft Auto: Vice City logo over palm trees at sunset"
+  src2="/media/posts/comprehension-debt/gta-vc-tommy.webp"
+  alt2="Tommy Vercetti in a blue Hawaiian shirt, holding a revolver on a palm-lined street"
+/>
+
+<PostImagePair
+  src1="/media/posts/comprehension-debt/gta-vc-2.jpg"
+  alt1="Driving a sports car through Ocean Beach at night, with the radar in the corner of the screen"
+  src2="/media/posts/comprehension-debt/gta-vc-3.jpg"
+  alt2="Tommy standing on a street corner near a police car"
+/>
+
+## Why specs aren’t enough
+
+One response to comprehension debt is specification-driven development. Matt Pocock’s [`/grill-me`](https://www.aihero.dev/skills-grill-me) is a canonical example of this, where the idea is that an agent interviews you until you can fully commit to a plan. But there is always lossiness between what I asked for in a specification and what the agent actually built. It picks its own abstractions, and it makes its own assumptions... And suddenly, the tests are green! But I still don’t understand the diff well enough to judge whether it’s the right change.
+
+This is a shift from what I wrote in April about [harness engineering](/writing/harness-engineering). I focused then on better instructions, constraints, and feedback loops, and I still believe in all of that. A good harness helps the agent produce better code against the spec, but it doesn’t close the comprehension gap of the end result.
+
+## Teach-back for code
+
+Medicine figured out how to reduce comprehension debt decades ago, using a concept called **teach-back**. It works by having patients explain, in their own words, the self-care instructions they are supposed to follow before they walk out the door. It forces on-the-spot synthesis and verifies whether the clinician’s instructions were actually understood.
+
+Aviation uses **closed-loop communication** for critical comms between pilots and air traffic control. A sender gives an instruction, the receiver reads it back, and the sender confirms or corrects the read-back. The sender catches any misunderstandings before they turn into actions. We can use agents to build the same kind of feedback loop in our own work.
+
+<div className="mx-auto grid max-w-lg grid-cols-1 gap-4 sm:grid-cols-[861fr_814fr]">
+  <PostImage
+    src="/media/posts/comprehension-debt/norman-rockwell-doctor-and-doll-1929.jpg"
+    alt="Norman Rockwell painting of a doctor holding his stethoscope to a girl's doll"
+    caption="Doctor and Doll, Norman Rockwell, 1929"
+    contain
+  />
+  <PostImage
+    src="/media/posts/comprehension-debt/par-scope.jpg"
+    alt="An air traffic controller's face reflected in a precision approach radar screen"
+    caption="Precision approach radar scope, US Air Force, 1980"
+    contain
+  />
+</div>
+
+After a slice of work—and before I trust or merge it—I ask an agent to run a `/teach-back` skill. It asks me to explain the code’s important parts, connected systems, edge cases, failure modes. If I can’t explain them, I go back to the code before moving on.
+
+Recently I was fixing a complex geometry algorithm in a codebase I was new to. I used `/teach-back` to make sure I understood how the pieces connected, and answered out loud using voice input. It turned out I had the direction wrong between this system and the DB proxies. I thought I understood it, right up until I had to say it. 
+
+A month from now, I’m sure my AI setup will look different and different again. And while it was never necessary to memorise every line of code, even pre-AI, `/teach-back` is keeping me honest and has kept me closer to the code. Until we have enough trust in our magic machines to write code that is faultless, I think this will continue to be necessary.
